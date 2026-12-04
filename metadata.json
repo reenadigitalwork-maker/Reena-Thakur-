@@ -1,0 +1,8 @@
+{
+  "name": "SEEKHO DIGITAL",
+  "description": "Free 3D digital marketing education platform founded by Reena Thakur to help beginners master SEO, Google Ads, Analytics, and real-world portfolio skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

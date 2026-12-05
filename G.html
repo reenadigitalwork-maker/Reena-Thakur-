@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seekho Digital – Learn Practical Digital Marketing</title>
+<meta name="description" content="Seekho Digital helps students and beginners learn practical digital marketing: SEO, Google Ads, Content, Social Media and Analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070914;--bg2:#0d1124;--text:#eef1ff;--muted:#9aa3c7;
+  --p1:#7c5cff;--p2:#22d3ee;--p3:#f472b6;
+  --glass:rgba(255,255,255,.06);--glass-b:rgba(255,255,255,.14);
+  --grad:linear-gradient(135deg,var(--p1),var(--p2));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Sora,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:100px 0;position:relative}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--p2);margin-bottom:12px;font-weight:600}
+.sec-title{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+.sec-sub{color:var(--muted);max-width:620px;margin-bottom:50px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;transition:.3s;cursor:pointer;border:none;font-size:1rem}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(124,92,255,.6)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px -8px rgba(34,211,238,.6)}
+.btn-ghost{border:1px solid var(--glass-b);color:var(--text);background:var(--glass)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35;z-index:-1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 0;transition:.3s}
+nav.scrolled{background:rgba(7,9,20,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-b)}
+.nav-in{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Sora;font-weight:800;font-size:1.3rem}
+.nav-links{display:flex;gap:28px;font-size:.95rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:800px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;margin-bottom:22px}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.scene{position:relative;height:520px;perspective:1200px;display:flex;align-items:center;justify-content:center}
+.orb{position:relative;width:260px;height:260px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(124,92,255,.55);box-shadow:0 0 30px rgba(124,92,255,.4) inset}
+.ring:nth-child(2){transform:rotateY(60deg);border-color:rgba(34,211,238,.55)}
+.ring:nth-child(3){transform:rotateY(120deg);border-color:rgba(244,114,182,.5)}
+.ring:nth-child(4){transform:rotateX(90deg);border-color:rgba(255,255,255,.3)}
+.core{position:absolute;inset:70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--p2) 25%,var(--p1) 60%,#1b1240);box-shadow:0 0 80px rgba(124,92,255,.8)}
+@keyframes spin{from{transform:rotateX(15deg) rotateY(0)}to{transform:rotateX(15deg) rotateY(360deg)}}
+.badge{position:absolute;padding:12px 20px;font-weight:600;font-family:Sora;font-size:.95rem;display:flex;align-items:center;gap:8px;animation:float 6s ease-in-out infinite;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);transform-style:preserve-3d}
+.badge .dot{width:10px;height:10px;border-radius:50%}
+.b1{top:40px;left:10px}.b2{top:90px;right:0;animation-delay:-1.5s}.b3{bottom:90px;left:0;animation-delay:-3s}.b4{bottom:40px;right:30px;animation-delay:-4.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotateX(10deg) rotateY(-10deg)}50%{transform:translateY(-18px) rotateX(-6deg) rotateY(10deg)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.scene{height:420px}}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.tilt{padding:30px 24px;transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;cursor:pointer}
+.tilt:hover{box-shadow:0 25px 50px -20px rgba(124,92,255,.6)}
+.tilt .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px;background:var(--grad);transform:translateZ(40px)}
+.tilt h3{font-size:1.15rem;margin-bottom:8px;transform:translateZ(30px)}
+.tilt p{color:var(--muted);font-size:.92rem;transform:translateZ(20px)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.feat{padding:34px;border-radius:22px;background:var(--bg2);border:1px solid var(--glass-b);transition:.3s}
+.feat:hover{transform:translateY(-6px);border-color:var(--p1)}
+.feat .num{font-family:Sora;font-size:.85rem;color:var(--p2);font-weight:700;margin-bottom:14px}
+.feat h3{font-size:1.3rem;margin-bottom:10px}
+.feat p{color:var(--muted)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.proj{overflow:hidden;transition:.3s}
+.proj:hover{transform:translateY(-6px)}
+.mock{background:#0b0f20;margin:16px;border-radius:14px;border:1px solid var(--glass-b);overflow:hidden}
+.mock-bar{display:flex;gap:6px;padding:10px 12px;background:rgba(255,255,255,.04)}
+.mock-bar span{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+.mock-bar span:nth-child(2){background:#febc2e}.mock-bar span:nth-child(3){background:#28c840}
+.mock-body{padding:16px;height:170px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:.75rem;color:var(--muted)}
+.bar-row b{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.bar-row b i{position:absolute;inset:0;background:var(--grad);border-radius:6px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px}
+.chart div{flex:1;border-radius:6px 6px 0 0;background:var(--grad)}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:.72rem;padding:5px 10px;border-radius:999px;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.4)}
+.proj-info{padding:6px 24px 26px}
+.proj-info h3{font-size:1.2rem;margin-bottom:6px}
+.proj-info p{color:var(--muted);font-size:.93rem}
+.tag{display:inline-block;font-size:.72rem;color:var(--p2);margin-bottom:6px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.road::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3));opacity:.5}
+.step{text-align:center;cursor:pointer}
+.step .circ{width:70px;height:70px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:1.3rem;background:var(--bg2);border:2px solid var(--glass-b);position:relative;z-index:1;transition:.3s}
+.step.active .circ,.step:hover .circ{background:var(--grad);border-color:transparent;box-shadow:0 0 30px rgba(124,92,255,.7);transform:scale(1.1)}
+.step h4{font-size:1.05rem}
+.step small{color:var(--muted)}
+.road-detail{margin-top:40px;padding:32px;min-height:150px;transition:.3s}
+.road-detail h3{margin-bottom:10px;font-size:1.4rem}
+.road-detail p{color:var(--muted);margin-bottom:12px}
+.road-detail ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.road-detail li{font-size:.85rem;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35)}
+@media(max-width:760px){.road{grid-template-columns:repeat(2,1fr);row-gap:30px}.road::before{display:none}}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;padding:50px;position:relative;overflow:hidden}
+.founder::after{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-80px;background:var(--p1);filter:blur(120px);opacity:.35}
+.avatar{width:200px;height:200px}
+.founder h3{font-size:2rem;margin-bottom:4px}
+.founder .role{color:var(--p2);font-weight:600;margin-bottom:18px}
+.founder p{color:var(--muted);margin-bottom:14px;max-width:620px}
+.quote{border-left:3px solid var(--p1);padding-left:16px;font-style:italic;color:var(--text)!important}
+@media(max-width:760px){.founder{grid-template-columns:1fr;text-align:center;padding:34px}.avatar{margin:auto}.quote{border:none;padding:0}}
+
+/* CTA */
+.cta{padding:70px 40px;text-align:center;border-radius:30px;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.25));border:1px solid var(--glass-b);position:relative;overflow:hidden;box-shadow:0 0 80px -20px rgba(124,92,255,.7)}
+.cta::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(124,92,255,.35),transparent 30%);animation:rot 8s linear infinite;z-index:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cta>*{position:relative;z-index:1}
+.cta h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:14px}
+.cta p{color:#d4d9f5;max-width:560px;margin:0 auto 30px}
+
+/* FOOTER */
+footer{background:#04050c;border-top:1px solid var(--glass-b);padding:60px 0 30px;margin-top:60px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h4{font-size:1rem;margin-bottom:14px}
+.foot-grid a{display:block;color:var(--muted);margin-bottom:8px;font-size:.93rem}
+.foot-grid a:hover{color:var(--p2)}
+.foot-grid p{color:var(--muted);font-size:.93rem;max-width:320px;margin-top:10px}
+.copy{border-top:1px solid var(--glass-b);padding-top:24px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container nav-in">
+    <a href="#" class="logo">Seekho<span class="grad-text">Digital</span></a>
+    <div class="nav-links">
+      <a href="#categories">Courses</a><a href="#why">Why Us</a><a href="#projects">Projects</a><a href="#roadmap">Roadmap</a><a href="#founder">Founder</a>
+    </div>
+    <a href="#cta" class="btn btn-primary" style="padding:10px 22px;font-size:.9rem">Start Learning</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob" style="width:500px;height:500px;background:var(--p1);top:-100px;left:-150px"></div>
+  <div class="blob" style="width:400px;height:400px;background:var(--p2);bottom:0;right:-100px"></div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Practical Digital Marketing</span>
+      <h1>Learn Digital Marketing <span class="grad-text">by Actually Doing It</span></h1>
+      <p>Beginner-friendly lessons in SEO, Google Ads, Content, Social Media and Analytics — built around hands-on practice, not just theory.</p>
+      <div class="hero-btns">
+        <a href="#categories" class="btn btn-primary">Explore Courses →</a>
+        <a href="#roadmap" class="btn btn-ghost">View Roadmap</a>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="orb"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="core"></div></div>
+      <div class="badge glass b1"><span class="dot" style="background:var(--p2)"></span>SEO</div>
+      <div class="badge glass b2"><span class="dot" style="background:#facc15"></span>Google Ads</div>
+      <div class="badge glass b3"><span class="dot" style="background:var(--p3)"></span>Content</div>
+      <div class="badge glass b4"><span class="dot" style="background:#4ade80"></span>Analytics</div>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Learning Categories</span>
+      <h2 class="sec-title">Pick a skill. <span class="grad-text">Start building.</span></h2>
+      <p class="sec-sub">Five core areas of digital marketing, each taught step by step with real tools you'll use at work.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="glass tilt reveal"><div class="ic">🔍</div><h3>SEO Mastery</h3><p>Keyword research, on-page SEO, technical basics and link building.</p></div>
+      <div class="glass tilt reveal"><div class="ic">🎯</div><h3>Google Ads</h3><p>Search campaigns, bidding, ad copy and budget management.</p></div>
+      <div class="glass tilt reveal"><div class="ic">✍️</div><h3>Content Marketing</h3><p>Write blogs, plan content calendars and tell stories that convert.</p></div>
+      <div class="glass tilt reveal"><div class="ic">📱</div><h3>Social Media Marketing</h3><p>Grow pages, plan posts and run simple paid social campaigns.</p></div>
+      <div class="glass tilt reveal"><div class="ic">📊</div><h3>Web Analytics</h3><p>Read GA4 reports, track goals and make data-driven decisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Why Learn With Seekho Digital</span>
+      <h2 class="sec-title">Built for <span class="grad-text">real learning</span></h2>
+      <p class="sec-sub">No jargon overload. Just clear lessons and practice that builds real confidence.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="num">01</div><h3>Hands-on Practice</h3><p>Every module ends with a task you complete yourself using real marketing tools.</p></div>
+      <div class="feat reveal"><div class="num">02</div><h3>Beginner-Friendly Modules</h3><p>Start from zero. Concepts are explained in simple language, one step at a time.</p></div>
+      <div class="feat reveal"><div class="num">03</div><h3>Real-World Skills</h3><p>Learn what marketers actually do day to day — audits, campaigns, reports and content.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="blob" style="width:400px;height:400px;background:var(--p3);top:20%;left:-150px"></div>
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Practical Portfolio Projects</span>
+      <h2 class="sec-title">Projects you'll <span class="grad-text">build yourself</span></h2>
+      <p class="sec-sub">Practice projects designed to give you work you can show in your portfolio.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="glass proj reveal">
+        <div class="mock"><div class="mock-bar"><span></span><span></span><span></span></div>
+          <div class="mock-body">
+            <div class="bar-row">Page Speed<b><i style="width:72%"></i></b></div>
+            <div class="bar-row">Meta Tags<b><i style="width:55%"></i></b></div>
+            <div class="bar-row">Mobile UX<b><i style="width:85%"></i></b></div>
+            <div class="bar-row">Backlinks<b><i style="width:40%"></i></b></div>
+          </div></div>
+        <div class="proj-info"><span class="tag">SEO</span><h3>Live SEO Audit</h3><p>Audit a real website and write a list of practical fixes.</p></div>
+      </div>
+      <div class="glass proj reveal">
+        <div class="mock"><div class="mock-bar"><span></span><span></span><span></span></div>
+          <div class="mock-body"><div class="chart"><div style="height:30%"></div><div style="height:50%"></div><div style="height:40%"></div><div style="height:70%"></div><div style="height:60%"></div><div style="height:90%"></div></div></div></div>
+        <div class="proj-info"><span class="tag">Google Ads</span><h3>Ad Campaign Setup</h3><p>Plan a search campaign: structure, keywords, ad copy and budget.</p></div>
+      </div>
+      <div class="glass proj reveal">
+        <div class="mock"><div class="mock-bar"><span></span><span></span><span></span></div>
+          <div class="mock-body"><div class="kw"><span>digital marketing course</span><span>learn seo</span><span>google ads basics</span><span>content ideas</span><span>ga4 tutorial</span><span>social media tips</span></div></div></div>
+        <div class="proj-info"><span class="tag">Content</span><h3>Keyword & Content Plan</h3><p>Research keywords and build a one-month content calendar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Interactive Learning Roadmap</span>
+      <h2 class="sec-title">From beginner to <span class="grad-text">job-ready marketer</span></h2>
+      <p class="sec-sub">Click or hover on each step to see what you'll learn.</p>
+    </div>
+    <div class="road reveal">
+      <div class="step active" data-i="0"><div class="circ">1</div><h4>Beginner</h4><small>Foundations</small></div>
+      <div class="step" data-i="1"><div class="circ">2</div><h4>Explorer</h4><small>Core Skills</small></div>
+      <div class="step" data-i="2"><div class="circ">3</div><h4>Practitioner</h4><small>Real Projects</small></div>
+      <div class="step" data-i="3"><div class="circ">4</div><h4>Job-Ready</h4><small>Portfolio</small></div>
+    </div>
+    <div class="glass road-detail" id="roadDetail"></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:40px">
+      <span class="eyebrow">Meet the Founder</span>
+      <h2 class="sec-title">The person behind <span class="grad-text">Seekho Digital</span></h2>
+    </div>
+    <div class="glass founder reveal">
+      <svg class="avatar" viewBox="0 0 200 200" aria-label="Reena Thakur monogram">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd6ff"/></linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g1)" stroke-width="4"/>
+        <circle cx="100" cy="100" r="84" fill="url(#g1)" opacity=".9"/>
+        <circle cx="100" cy="100" r="84" fill="#070914" opacity=".35"/>
+        <text x="100" y="122" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="64" fill="url(#g2)">RT</text>
+      </svg>
+      <div>
+        <h3>Reena Thakur</h3>
+        <div class="role">Founder, Seekho Digital</div>
+        <p>Reena started Seekho Digital with a simple goal: make practical digital marketing easy to understand and accessible for students and beginners.</p>
+        <p>Her focus is on learning by doing — clear explanations, real tools and practice projects that help you build confidence step by step.</p>
+        <p class="quote">"Anyone can learn digital marketing when it's taught simply and practised regularly."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Ready to start your learning journey?</h2>
+      <p>Begin with the basics today and build practical digital marketing skills at your own pace.</p>
+      <a href="#categories" class="btn btn-primary" style="background:#fff;color:#1b1240">Start Learning Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="#" class="logo">Seekho<span class="grad-text">Digital</span></a><p>Practical digital marketing learning for students and beginners.</p></div>
+      <div><h4>Quick Links</h4><a href="#categories">Courses</a><a href="#why">Why Us</a><a href="#projects">Projects</a></div>
+      <div><h4>Explore</h4><a href="#roadmap">Roadmap</a><a href="#founder">Founder</a><a href="#cta">Get Started</a></div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Seekho Digital. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Nav background on scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// 3D tilt cards
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(800px) rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+// Hero parallax
+const scene=document.getElementById('scene');
+scene.addEventListener('mousemove',e=>{
+  const r=scene.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  scene.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`;
+});
+scene.addEventListener('mouseleave',()=>scene.style.transform='');
+
+// Roadmap
+const steps=[
+  {t:'Step 1 · Beginner',d:'Understand how digital marketing works and the main channels businesses use.',k:['Marketing basics','Customer journey','Key terms','Tools overview']},
+  {t:'Step 2 · Explorer',d:'Learn the core skills of each channel with guided, simple exercises.',k:['SEO basics','Google Ads intro','Content writing','Social media','GA4 basics']},
+  {t:'Step 3 · Practitioner',d:'Apply what you learned on practice projects that mirror real work.',k:['SEO audit','Ad campaign plan','Content calendar','Analytics report']},
+  {t:'Step 4 · Job-Ready',d:'Put your projects together into a portfolio and prepare to apply for roles or freelance work.',k:['Portfolio','Resume tips','Interview prep','Freelance basics']}
+];
+const detail=document.getElementById('roadDetail');
+function show(i){
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.i===i));
+  const s=steps[i];
+  detail.innerHTML=`<h3 class="grad-text">${s.t}</h3><p>${s.d}</p><ul>${s.k.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+document.querySelectorAll('.step').forEach(s=>{
+  s.addEventListener('click',()=>show(+s.dataset.i));
+  s.addEventListener('mouseenter',()=>show(+s.dataset.i));
+});
+show(0);
+</script>
+</body>
+</html>
